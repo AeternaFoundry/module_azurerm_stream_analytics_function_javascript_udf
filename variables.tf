@@ -77,6 +77,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.stream_analytics_function_javascript_udfs : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.stream_analytics_function_javascript_udfs : (
         alltrue([for item in v.input : (contains(["any", "datetime", "array", "bigint", "float", "nvarchar(max)", "record"], item.type))])
       )
     ])
@@ -98,6 +106,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
