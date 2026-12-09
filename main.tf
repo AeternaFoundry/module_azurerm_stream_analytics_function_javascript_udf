@@ -17,5 +17,15 @@ resource "azurerm_stream_analytics_function_javascript_udf" "stream_analytics_fu
   output {
     type = each.value.output.type
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
