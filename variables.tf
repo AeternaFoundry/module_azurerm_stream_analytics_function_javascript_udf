@@ -100,7 +100,7 @@ EOT
         alltrue([for item in v.input : (contains(["any", "datetime", "array", "bigint", "float", "nvarchar(max)", "record"], item.type))])
       )
     ])
-    error_message = "must be one of: any, datetime, array, bigint, float, nvarchar(max), record"
+    error_message = "must be one of: \"any\", \"datetime\", \"array\", \"bigint\", \"float\", \"nvarchar(max)\", \"record\""
   }
   validation {
     condition = alltrue([
@@ -108,7 +108,7 @@ EOT
         contains(["any", "datetime", "array", "bigint", "float", "nvarchar(max)", "record"], v.output.type)
       )
     ])
-    error_message = "must be one of: any, datetime, array, bigint, float, nvarchar(max), record"
+    error_message = "must be one of: \"any\", \"datetime\", \"array\", \"bigint\", \"float\", \"nvarchar(max)\", \"record\""
   }
   validation {
     condition = alltrue([
